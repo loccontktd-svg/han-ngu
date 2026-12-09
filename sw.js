@@ -1,6 +1,6 @@
 // Lưu app + giọng đọc vào máy để học được khi không có mạng.
 // Sửa index.html/data.js -> tăng VERSION. Chạy lại build_audio.py -> tăng AUDIO.
-const VERSION = "hanngu-v1";
+const VERSION = "hanngu-v2";
 const AUDIO = "hanngu-audio-v1";
 const FILES = ["./", "index.html", "data.js", "manifest.json", "icon-180.png", "icon-192.png", "icon-512.png", "icon-maskable.png"];
 const PACKS = ["audio/b0.js","audio/b1.js","audio/b10.js","audio/b11.js","audio/b12.js","audio/b13.js","audio/b14.js","audio/b15.js","audio/b16.js","audio/b17.js","audio/b18.js","audio/b2.js","audio/b3.js","audio/b4.js","audio/b5.js","audio/b6.js","audio/b7.js","audio/b8.js","audio/b9.js","audio/hg.js","audio/l1.js","audio/l10.js","audio/l11.js","audio/l12.js","audio/l13.js","audio/l14.js","audio/l15.js","audio/l2.js","audio/l3.js","audio/l4.js","audio/l5.js","audio/l6.js","audio/l7.js","audio/l8.js","audio/l9.js"];

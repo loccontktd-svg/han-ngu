@@ -16,154 +16,226 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;800&family=Noto+Sans+KR:wght@500;800&display=swap" rel="stylesheet">
 <style>
-/* VOICE: rõ ràng, khích lệ, như một cuốn giáo trình tốt được làm thành app.
-   IDEA: 원고지 — giấy kẻ ô tập viết của học sinh Hàn; tên bài, chữ cái đều nằm trong ô vuông.
-   PICTURE: thẻ "bài tiếp theo" với tên bài tiếng Hàn viết từng chữ trong ô lớn, cạnh tiến độ toàn khoá.
-   COLOUR and TYPE: trắng, đỏ 태극 #cd2e3a làm chủ, xanh #0047a0 phụ, xanh lá chỉ cho "đã xong"; Noto Sans KR + Be Vietnam Pro.
-   LAYOUT: thanh đỏ trên cùng, lộ trình dạng lưới ô; bài học có thanh 5 bước dính dưới header; xếp dọc trên điện thoại. */
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#10131a);--ink:light-dark(#141414,#eef0f4);--mute:light-dark(#5b6170,#9aa2b2);
---red:#cd2e3a;--blue:light-dark(#0047a0,#6aa6ff);--ok:#2a9d5c;--line:light-dark(#f2c4c8,#3a2a30);--bline:light-dark(#bcd2f0,#22324d);
---card:light-dark(#fff,#181c25);--soft:light-dark(#fdf1f2,#22171b);--bsoft:light-dark(#eaf1fb,#172236);--gsoft:light-dark(#eaf6ef,#15261c)}
+/* VOICE: everyday, vui và khích lệ: như một app học có "cô giáo riêng", không phải sách giáo khoa.
+   IDEA: 원고지 (giấy ô tập viết) + hành trình 40 chặng; chữ Hàn luôn nằm trong ô vuông.
+   PICTURE: bản đồ hành trình 40 ngày trên nền xanh 태극, cô Hana đứng ở chặng hôm nay.
+   COLOUR: trắng; xanh 태극 #0047a0 làm nền lớn; đỏ #d62839 cho hành động; vàng nắng cho sao/kiểm tra; xanh lá cho đã đạt.
+   TYPE: Noto Sans KR 800 cho chữ Hàn + Be Vietnam Pro.
+   LAYOUT: dải xanh nối liền header: trái lời cô + thẻ buổi học, phải bản đồ; điện thoại xếp dọc lời cô, thẻ học, bản đồ. */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0d121c);--ink:light-dark(#151821,#eef1f7);--mute:light-dark(#5c6375,#9ba4b6);
+--red:#d62839;--red2:#a51b2b;--blue:light-dark(#0047a0,#5b9bff);--navy:#0047a0;--navy2:#00316f;--sun:#ffb81c;--sun2:#c98800;--ok:#16a35a;--ok2:#0d7a41;
+--line:light-dark(#e6e8ef,#283043);--rline:light-dark(#f4c4c9,#4b2b33);--bline:light-dark(#c3d5f3,#233a61);
+--card:light-dark(#ffffff,#151b28);--soft:light-dark(#fff0f2,#2b191e);--bsoft:light-dark(#ecf3fe,#142239);--gsoft:light-dark(#e7f7ee,#12291c);--ysoft:light-dark(#fff5d9,#2c2511);
+--pat:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='120'%3E%3Cg fill='%23fff' fill-opacity='.07' font-family='Malgun Gothic,sans-serif' font-weight='800' font-size='38'%3E%3Ctext x='6' y='46'%3E%ED%95%9C%3C/text%3E%3Ctext x='96' y='104'%3E%EA%B8%80%3C/text%3E%3C/g%3E%3C/svg%3E")}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Be Vietnam Pro",system-ui,sans-serif;overflow-x:clip}
-.ko{font-family:"Noto Sans KR","Malgun Gothic",sans-serif}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Be Vietnam Pro",system-ui,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
+.ko{font-family:"Noto Sans KR","Malgun Gothic","Apple SD Gothic Neo",sans-serif}
 button{font-family:inherit;color:inherit}
-:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
-header{background:var(--red);color:#fff;padding:14px max(4vw,16px) 0;position:sticky;top:0;z-index:5}
+:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+a{color:var(--blue)}
+header{background:var(--navy) var(--pat);color:#fff;padding:12px max(4vw,16px) 12px;position:sticky;top:0;z-index:5}
 .top{display:flex;align-items:center;gap:12px;flex-wrap:wrap;max-width:1240px;margin:auto}
-.logo{width:44px;height:44px;background:#fff;color:var(--red);display:grid;place-items:center;font:800 24px "Noto Sans KR";border-radius:10px;flex:none}
-.brand{flex:1;line-height:1.15}.brand b{font-size:clamp(19px,3vw,24px);display:block}.brand small{opacity:.85;font-size:13px}
-.stat{display:flex;gap:8px;font-weight:600;font-size:14px;flex-wrap:wrap}
-.stat span{background:rgba(255,255,255,.16);padding:6px 12px;border-radius:99px;white-space:nowrap}
-nav{display:flex;gap:4px;max-width:1240px;margin:12px auto 0;overflow-x:auto}
-nav a{flex:none;color:#fff;text-decoration:none;font-weight:600;font-size:15px;padding:11px 16px;border-radius:12px 12px 0 0;opacity:.88}
-nav a.on{background:var(--bg);color:var(--red);opacity:1}
-main{max-width:1240px;margin:auto;padding:clamp(20px,3vw,36px) max(4vw,16px) 80px}
-h1{font-size:clamp(28px,4.5vw,44px);line-height:1.05;margin:0 0 6px;text-wrap:balance}
-h2{font-size:24px;line-height:1.2;margin:28px 0 6px}
+.logo{width:44px;height:44px;background:#fff;color:var(--red);display:grid;place-items:center;font:800 25px "Noto Sans KR";border-radius:12px;flex:none;box-shadow:0 3px 0 var(--navy2)}
+.brand{flex:1;line-height:1.15}.brand b{font-size:clamp(19px,3vw,23px);display:block;letter-spacing:-.01em}.brand small{opacity:.8;font-size:13px}
+.stat{display:flex;gap:8px;font-weight:700;font-size:14px;flex-wrap:wrap}
+.stat span{background:rgba(255,255,255,.14);padding:6px 12px;border-radius:99px;white-space:nowrap}
+.stat #sStreak{background:var(--sun);color:#3a2700}
+nav{display:flex;gap:6px;max-width:1240px;margin:12px auto 0;overflow-x:auto;scrollbar-width:none}
+nav a{flex:none;color:#fff;text-decoration:none;font-weight:700;font-size:15px;padding:9px 18px;border-radius:99px;background:rgba(255,255,255,.1)}
+nav a:hover{background:rgba(255,255,255,.2)}
+nav a.on{background:#fff;color:var(--navy)}
+main{max-width:1240px;margin:auto;padding:clamp(20px,3vw,36px) max(4vw,16px) 90px}
+h1{font-size:clamp(30px,4.5vw,46px);line-height:1.05;letter-spacing:-.02em;margin:0 0 8px;text-wrap:balance}
+h2{font-size:24px;line-height:1.2;letter-spacing:-.01em;margin:30px 0 10px}
 h3{font-size:18px;margin:0 0 6px}
 .lead{color:var(--mute);margin:0 0 18px;max-width:70ch}
-.btn{border:0;background:var(--red);color:#fff;font-weight:600;font-size:16px;padding:12px 22px;min-height:44px;border-radius:10px;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:6px}
-.btn.blue{background:var(--blue);color:#fff}.btn.ghost{background:transparent;color:var(--ink);border:2px solid var(--line)}
-.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}.center{justify-content:center}
-.ic{width:44px;height:44px;border-radius:50%;border:2px solid var(--line);background:var(--card);cursor:pointer;font-size:18px;flex:none}
-.note{background:var(--bsoft);border-radius:12px;padding:14px 18px;margin:0 0 20px}.warn{background:var(--soft)}
+.btn{border:0;background:var(--red);color:#fff;font-weight:700;font-size:16px;padding:12px 22px;min-height:48px;border-radius:14px;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:6px;box-shadow:0 4px 0 var(--red2);transition:transform .08s,box-shadow .08s,filter .15s}
+.btn:hover{filter:brightness(1.06)}
+.btn:active{transform:translateY(3px);box-shadow:0 1px 0 var(--red2)}
+.btn.blue{background:var(--navy);box-shadow:0 4px 0 var(--navy2)}
+.btn.ghost{background:var(--card);color:var(--ink);border:2px solid var(--line);box-shadow:0 4px 0 var(--line)}
+.btn.ghost:active{box-shadow:0 1px 0 var(--line)}
+.btn.big{font-size:18px;padding:14px 28px;min-height:56px;border-radius:16px}
+.btn.sm{min-height:40px;padding:7px 14px;font-size:14px;border-radius:12px}
+.row{display:flex;gap:12px;flex-wrap:wrap;align-items:center}.center{justify-content:center}
+.ic{width:44px;height:44px;border-radius:50%;border:2px solid var(--line);background:var(--card);cursor:pointer;font-size:18px;flex:none;box-shadow:0 3px 0 var(--line)}
+.ic:active{transform:translateY(2px);box-shadow:none}
+.note{background:var(--bsoft);border-radius:14px;padding:14px 18px;margin:0 0 20px}.warn{background:var(--soft)}
 /* ô giấy */
-.paper{background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-position:center}
+.paper{background-image:linear-gradient(var(--rline) 1px,transparent 1px),linear-gradient(90deg,var(--rline) 1px,transparent 1px);background-position:center}
 .sq{display:inline-grid;place-items:center;width:1.35em;height:1.35em;border:2px solid currentColor;margin-right:-2px;font-weight:800;background:var(--card);
-background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:50% 50%;background-position:center}
+background-image:linear-gradient(var(--rline) 1px,transparent 1px),linear-gradient(90deg,var(--rline) 1px,transparent 1px);background-size:50% 50%;background-position:center}
 .sq.gap{border-color:transparent;background:none;width:.5em}
-/* trang chủ */
+/* dải xanh trang Hôm nay */
+.stage{background:var(--navy) var(--pat);color:#fff;margin:calc(-1*clamp(20px,3vw,36px)) calc(50% - 50vw) 0;padding:8px max(4vw,16px) 34px;border-radius:0 0 34px 34px}
+.stin{max-width:1240px;margin:auto;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:22px;align-items:stretch}
+.stage .tname{color:rgba(255,255,255,.8)}
+.stage .say{background:#fff;color:#151821}
+.stage .say b{color:var(--red)}
+.lcol{display:grid;gap:18px}
+.next{border:0;border-radius:24px;padding:clamp(20px,3vw,28px);background:var(--card);color:var(--ink);display:grid;gap:12px;align-content:start;box-shadow:0 8px 0 var(--navy2);text-decoration:none}
+.next .t{font:800 clamp(40px,7vw,64px)/1 "Noto Sans KR";color:var(--red);white-space:nowrap;overflow-x:auto;padding:4px 0}
+.next .k{font-size:14px;color:var(--mute);font-weight:700}
+.next .v{font-size:22px;font-weight:800;line-height:1.2;letter-spacing:-.01em}
+.parts{margin:0;padding:0;list-style:none;display:grid;gap:6px;color:var(--mute)}
+.parts li{display:flex;gap:8px;align-items:center}.parts li::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--sun);flex:none}
+.jour{background:rgba(0,0,0,.16);border-radius:26px;padding:18px 18px 14px;display:flex;flex-direction:column}.jmap{margin:auto 0}
+.jour .jh{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap}
+.jour .jh b{font-size:20px}.jour .jh span{font-weight:800;font-size:28px;color:var(--sun)}
+.jbar{height:10px;border-radius:99px;background:rgba(255,255,255,.18);overflow:hidden;margin:8px 0 6px}.jbar i{display:block;height:100%;background:var(--sun);border-radius:99px}
+.jmap{position:relative}.jmap svg{display:block;width:100%;height:100%;overflow:visible}
+.jmap a{cursor:pointer}.jmap a:hover .nd{filter:brightness(1.15)}
+.jleg{display:flex;gap:14px;flex-wrap:wrap;font-size:13px;color:rgba(255,255,255,.85);margin-top:4px}
+.jleg span{display:flex;gap:6px;align-items:center}.jleg i{width:12px;height:12px;border-radius:50%;display:inline-block}
+@keyframes pulse{from{transform:scale(1);opacity:.8}to{transform:scale(1.9);opacity:0}}
+.pulse{transform-box:fill-box;transform-origin:center;animation:pulse 1.8s ease-out infinite;fill:none;stroke:#fff;stroke-width:3}
+.tiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:24px}
+.tile{border-radius:20px;padding:14px 16px;display:grid;gap:2px;text-decoration:none;color:var(--ink);border:2px solid transparent}
+.tile b{font-size:30px;line-height:1.1;letter-spacing:-.02em}.tile span{font-size:14px;color:var(--mute);font-weight:600}
+.tile.y{background:var(--ysoft)}.tile.y b{color:var(--sun2)}.tile.bl{background:var(--bsoft)}.tile.bl b{color:var(--blue)}
+.tile.g{background:var(--gsoft)}.tile.g b{color:var(--ok)}.tile.r{background:var(--soft)}.tile.r b{color:var(--red)}
+a.tile:hover{border-color:var(--rline)}
+/* thư viện */
 .hero{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:20px;margin-bottom:12px}
-.next{border:3px solid var(--red);border-radius:18px;padding:clamp(20px,3vw,32px);background:var(--card);display:grid;gap:14px;align-content:start}
-.next .t{font:800 clamp(40px,7vw,68px)/1 "Noto Sans KR";color:var(--red);white-space:nowrap;overflow-x:auto;padding-bottom:4px}
-.next .k{font-size:14px;color:var(--mute);font-weight:600}
-.next .v{font-size:22px;font-weight:800;line-height:1.2}
-.prog{border-radius:18px;padding:clamp(20px,3vw,32px);background:var(--blue);color:#fff;display:grid;gap:10px;align-content:start}
-.prog .big{font-size:clamp(44px,8vw,64px);font-weight:800;line-height:1}
-.track{height:12px;border-radius:99px;background:rgba(255,255,255,.25);overflow:hidden}.track i{display:block;height:100%;background:#fff;border-radius:99px}
+.hero .next{border:2px solid var(--line);box-shadow:0 6px 0 var(--line)}
+.prog{border-radius:24px;padding:clamp(20px,3vw,30px);background:var(--navy) var(--pat);color:#fff;display:grid;gap:10px;align-content:start}
+.prog .big{font-size:clamp(44px,8vw,64px);font-weight:800;line-height:1;color:var(--sun)}
+.track{height:12px;border-radius:99px;background:rgba(255,255,255,.22);overflow:hidden}.track i{display:block;height:100%;background:var(--sun);border-radius:99px}
 .prog ul{margin:6px 0 0;padding:0;list-style:none;display:grid;gap:4px;font-size:15px}
-.path{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:12px}
-.unit{position:relative;display:grid;gap:4px;text-decoration:none;color:inherit;border:2px solid var(--line);border-radius:14px;padding:14px 16px 16px;background:var(--card);transition:transform .15s,border-color .15s}
-.unit:hover{transform:translateY(-2px);border-color:var(--red)}
-.unit .n{font-size:13px;font-weight:600;color:var(--mute)}
+.path{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:14px}
+.unit{position:relative;display:grid;gap:4px;text-decoration:none;color:inherit;border:2px solid var(--line);border-bottom-width:5px;border-radius:20px;padding:16px 18px 18px;background:var(--card);transition:transform .15s,border-color .15s}
+.unit:hover{transform:translateY(-3px);border-color:var(--rline)}
+.unit .n{font-size:13px;font-weight:700;color:var(--mute)}
 .unit .kt{font:800 30px/1.2 "Noto Sans KR";color:var(--red)}
-.unit .vt{font-weight:600}
-.unit .st{font-size:15px;letter-spacing:2px;color:#e0a100;min-height:22px}
-.unit .bar{height:6px;border-radius:99px;background:var(--soft);overflow:hidden}.unit .bar i{display:block;height:100%;background:var(--red)}
+.unit .vt{font-weight:700}
+.unit .st{font-size:16px;letter-spacing:2px;color:var(--sun);min-height:22px}
+.unit .bar{height:8px;border-radius:99px;background:var(--soft);overflow:hidden}.unit .bar i{display:block;height:100%;background:var(--red)}
 .unit.done{border-color:var(--ok)}.unit.done .bar i{background:var(--ok)}
-.unit.cur{border-color:var(--red);box-shadow:0 0 0 3px var(--soft)}
+.unit.cur{border-color:var(--red)}
 .unit.hg .kt{color:var(--blue)}
 /* bài học */
 .lhead{display:flex;gap:16px;align-items:flex-end;flex-wrap:wrap;margin-bottom:8px}
 .lhead .num{font:800 clamp(52px,9vw,84px)/1 "Noto Sans KR";color:var(--red)}
-.back{color:var(--mute);text-decoration:none;font-weight:600;display:inline-block;margin-bottom:10px;padding:8px 0}
-.steps{display:flex;gap:6px;overflow-x:auto;margin:18px 0 22px;padding:4px 0;position:sticky;top:var(--hh,118px);background:var(--bg);z-index:3}
-.steps button{flex:none;border:2px solid var(--line);background:var(--card);border-radius:99px;padding:8px 16px;min-height:44px;font-weight:600;cursor:pointer;font-size:15px}
+.back{color:var(--mute);text-decoration:none;font-weight:700;display:inline-block;margin-bottom:10px;padding:8px 0}
+.steps{display:flex;gap:8px;overflow-x:auto;margin:18px 0 22px;padding:6px 0;position:sticky;top:var(--hh,118px);background:var(--bg);z-index:3}
+.steps button{flex:none;border:2px solid var(--line);background:var(--card);border-radius:99px;padding:8px 16px;min-height:44px;font-weight:700;cursor:pointer;font-size:15px}
 .steps button.on{background:var(--red);border-color:var(--red);color:#fff}
 .steps button.seen:not(.on){border-color:var(--ok);color:var(--ok)}
-.words{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:10px}
-.w{display:flex;gap:10px;align-items:center;border:2px solid var(--line);border-radius:12px;padding:10px 12px;background:var(--card)}
+.words{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}
+.w{display:flex;gap:10px;align-items:center;border:2px solid var(--line);border-bottom-width:4px;border-radius:16px;padding:10px 12px;background:var(--card)}
 .w .kk{font:800 24px/1.2 "Noto Sans KR";cursor:pointer}
 .w .rr{font-size:13px;color:var(--mute)}
-.w .mm{font-weight:600}
+.w .mm{font-weight:700}
 .w .body{flex:1}
 .hide .w .mm{filter:blur(6px);cursor:pointer}.hide .w .mm.peek{filter:none}
 .w.known{border-color:var(--ok);background:var(--gsoft)}
 .tick{width:40px;height:40px;border-radius:50%;border:2px solid var(--line);background:transparent;cursor:pointer;font-size:16px;flex:none}
 .w.known .tick{background:var(--ok);border-color:var(--ok);color:#fff}
-.gram{border:2px solid var(--bline);border-radius:14px;padding:18px 20px;margin-bottom:14px;background:var(--card)}
+.gram{border:2px solid var(--bline);border-bottom-width:5px;border-radius:20px;padding:18px 20px;margin-bottom:14px;background:var(--card)}
 .gram .p{font:800 24px/1.3 "Noto Sans KR";color:var(--blue);margin-bottom:6px}
-.ex{display:flex;gap:10px;align-items:center;padding:8px 0;border-top:1px dashed var(--bline)}
+.ex{display:flex;gap:12px;align-items:center;padding:10px 0;border-top:1px dashed var(--bline)}
 .ex .kx{font:500 19px "Noto Sans KR"}.ex .vx{color:var(--mute);font-size:15px}
 .chat{display:grid;gap:12px;max-width:760px}
-.bub{max-width:85%;padding:12px 16px;border-radius:16px;cursor:pointer;border:2px solid transparent;text-align:left;background:var(--soft)}
-.bub.r{justify-self:end;background:var(--bsoft)}
-.bub.play{border-color:var(--red)}
-.bub .who{font-size:13px;font-weight:600;color:var(--mute)}
+.bub{max-width:85%;padding:12px 16px;border-radius:6px 20px 20px 20px;cursor:pointer;border:2px solid transparent;text-align:left;background:var(--soft)}
+.bub.r{justify-self:end;background:var(--bsoft);border-radius:20px 6px 20px 20px}
+.bub.play{border-color:var(--red);transform:scale(1.02)}
+.bub .who{font-size:13px;font-weight:700;color:var(--mute)}
 .bub .kx{font:500 20px/1.45 "Noto Sans KR";display:block}
 .bub .vx{font-size:15px;color:var(--mute);display:block}
 .notr .bub .vx{display:none}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:16px}
-.box{border:2px solid var(--line);border-radius:14px;padding:18px 20px;background:var(--card)}
+.box{border:2px solid var(--line);border-bottom-width:5px;border-radius:20px;padding:18px 20px;background:var(--card)}
 .box.b{border-color:var(--bline)}
 .foot{display:flex;justify-content:space-between;gap:10px;margin-top:28px;flex-wrap:wrap}
-/* quiz */
-.q{max-width:640px;margin:auto;text-align:center}
-.qbar{height:10px;background:var(--soft);border-radius:99px;overflow:hidden;margin-bottom:18px}.qbar i{display:block;height:100%;background:var(--red);transition:width .3s}
-.ask{font:800 clamp(40px,10vw,80px)/1.15 "Noto Sans KR";margin:10px 0;overflow-wrap:anywhere}
+/* câu hỏi */
+.q{max-width:660px;margin:auto;text-align:center}
+.qbar{height:14px;background:var(--line);border-radius:99px;overflow:hidden;margin-bottom:18px}.qbar i{display:block;height:100%;background:var(--ok);border-radius:99px;transition:width .35s;box-shadow:inset 0 -4px 0 rgba(0,0,0,.12)}
+.ask{font:800 clamp(44px,11vw,84px)/1.15 "Noto Sans KR";margin:12px 0;overflow-wrap:anywhere}
 .ask.s{font-size:clamp(24px,5vw,36px)}
-.opts{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:18px 0}
-.opt{min-height:60px;border:2px solid var(--line);background:var(--card);border-radius:12px;font-size:18px;font-weight:600;cursor:pointer;padding:8px}
-.opt.ko{font:500 20px "Noto Sans KR"}
-.opt.ok{background:var(--ok);border-color:var(--ok);color:#fff}.opt.no{background:var(--red);border-color:var(--red);color:#fff}
-.stars{font-size:44px;color:#e0a100;letter-spacing:6px}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:20px 0}
+.opt{min-height:64px;border:2px solid var(--line);border-bottom-width:5px;background:var(--card);border-radius:16px;font-size:19px;font-weight:700;cursor:pointer;padding:8px 10px;transition:transform .08s,background .15s,border-color .15s}
+.opt:hover{border-color:var(--bline);background:var(--bsoft)}
+.opt:active{transform:translateY(2px);border-bottom-width:3px}
+.opt.ko{font:500 21px "Noto Sans KR"}
+.opt.ok{background:var(--ok);border-color:var(--ok2);color:#fff;animation:pop .35s}
+.opt.no{background:var(--red);border-color:var(--red2);color:#fff;animation:shake .35s}
+@keyframes pop{50%{transform:scale(1.06)}}
+@keyframes shake{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.fbar{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap;border-radius:20px;padding:14px 16px;margin-top:6px;text-align:left;font-weight:700;font-size:17px;animation:up .25s}
+.fbar.good{background:var(--gsoft);color:var(--ok2)}.fbar.bad{background:var(--soft);color:var(--red2)}
+.fbar .btn{flex:none}.fbar.good .btn{background:var(--ok);box-shadow:0 4px 0 var(--ok2)}
+@keyframes up{from{transform:translateY(12px);opacity:0}}
+.stars{font-size:52px;color:var(--sun);letter-spacing:8px;line-height:1.1}
+.stars span{display:inline-block;animation:star .5s backwards}.stars span:nth-child(2){animation-delay:.15s}.stars span:nth-child(3){animation-delay:.3s}
+@keyframes star{from{transform:scale(0) rotate(-90deg)}}
 /* bảng chữ */
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:10px;margin-bottom:24px}
-.cell{position:relative;border:2px solid var(--line);border-radius:6px;padding:8px 6px;text-align:center;cursor:pointer;background:var(--card);background-size:50% 50%;min-height:44px}
-.cell.v{--line:var(--bline)}
-.cell .g{font:800 40px/1.2 "Noto Sans KR";display:block}
-.cell .r{font-weight:600;font-size:15px;display:block}.cell .h{font-size:13px;color:var(--mute);display:block}
-.cell.done::after{content:"";position:absolute;top:6px;right:6px;width:9px;height:9px;border-radius:50%;background:var(--ok)}
+.cell{position:relative;border:2px solid var(--rline);border-bottom-width:4px;border-radius:12px;padding:8px 6px;text-align:center;cursor:pointer;background:var(--card);background-size:50% 50%;min-height:44px}
+.cell.v{--rline:var(--bline)}.cell.v .g{color:var(--blue)}
+.cell .g{font:800 40px/1.2 "Noto Sans KR";display:block;color:var(--red)}
+.cell .r{font-weight:700;font-size:15px;display:block}.cell .h{font-size:13px;color:var(--mute);display:block}
+.cell.done::after{content:"✓";position:absolute;top:4px;right:6px;font-size:13px;font-weight:800;color:var(--ok)}
 .build{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:28px;align-items:start}
-.block{aspect-ratio:1;max-width:320px;width:100%;margin:auto;border:3px solid var(--red);border-radius:10px;display:grid;place-items:center;background-color:var(--card);background-size:25% 25%}
+.block{aspect-ratio:1;max-width:320px;width:100%;margin:auto;border:3px solid var(--red);border-radius:14px;display:grid;place-items:center;background-color:var(--card);background-size:25% 25%}
 .block span{font:800 clamp(110px,20vw,180px)/1 "Noto Sans KR"}
 .chips{display:flex;flex-wrap:wrap;gap:6px}
-.chip{min-width:46px;min-height:44px;border:2px solid var(--line);background:var(--card);border-radius:8px;font:500 20px "Noto Sans KR";cursor:pointer}
-.chip[aria-pressed=true]{background:var(--red);border-color:var(--red);color:#fff}
-.vw .chip[aria-pressed=true]{background:var(--blue);border-color:var(--blue)}.fn .chip[aria-pressed=true]{background:var(--ok);border-color:var(--ok)}
-.picks label{display:block;font-weight:600;margin:12px 0 6px}
-.fc{max-width:520px;margin:0 auto 14px;min-height:280px;border:3px solid var(--red);border-radius:16px;background:var(--card);display:grid;place-items:center;text-align:center;padding:24px;cursor:pointer;width:100%}
+.chip{min-width:46px;min-height:44px;border:2px solid var(--line);border-bottom-width:4px;background:var(--card);border-radius:10px;font:500 20px "Noto Sans KR";cursor:pointer}
+.chip[aria-pressed=true]{background:var(--red);border-color:var(--red2);color:#fff}
+.vw .chip[aria-pressed=true]{background:var(--blue);border-color:var(--navy2)}.fn .chip[aria-pressed=true]{background:var(--ok);border-color:var(--ok2)}
+.picks label{display:block;font-weight:700;margin:12px 0 6px}
+.fc{max-width:520px;margin:0 auto 14px;min-height:280px;border:3px solid var(--red);border-bottom-width:8px;border-radius:24px;background:var(--card);display:grid;place-items:center;text-align:center;padding:24px;cursor:pointer;width:100%}
 .fc .a{font:800 clamp(44px,9vw,64px)/1.15 "Noto Sans KR"}.fc .b{font-size:26px;font-weight:800;color:var(--blue)}.fc .c{color:var(--mute)}
 .empty{text-align:center;padding:40px 16px;color:var(--mute)}
+/* toàn bộ bảng chữ cái */
+.abcw{text-align:left}
+.abhd{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+.abhd .legend{font-size:13px}
+.abc{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px 22px}
+.abg h4{margin:0 0 8px;font-size:15px;display:flex;gap:8px;align-items:baseline}.abg h4 small{color:var(--mute);font-weight:600}
+.abs{display:grid;grid-template-columns:repeat(auto-fill,minmax(56px,1fr));gap:6px}
+.ab{position:relative;border:2px solid var(--line);border-bottom-width:4px;border-radius:12px;background:var(--card);padding:6px 2px 4px;cursor:pointer;display:grid;justify-items:center;min-height:64px}
+.ab b{font:800 30px/1.15 "Noto Sans KR";color:var(--red)}.ab.vw b{color:var(--blue)}
+.ab small{font-size:13px;color:var(--mute);font-weight:700}
+.ab:active{transform:translateY(2px);border-bottom-width:2px}
+.ab.today{border-color:var(--red);background:var(--soft);box-shadow:0 0 0 3px var(--rline)}.ab.vw.today{border-color:var(--blue);background:var(--bsoft);box-shadow:0 0 0 3px var(--bline)}
+.ab.got::after{content:"✓";position:absolute;top:2px;right:5px;font-size:12px;font-weight:800;color:var(--ok)}
+.abcw.hide .ab:not(.peek) small{opacity:0}
+.modal{position:fixed;inset:0;background:rgba(5,15,35,.6);z-index:40;display:grid;place-items:center;padding:12px}
+.modal>div{background:var(--bg);border-radius:24px;width:min(940px,100%);max-height:92svh;overflow:auto;padding:20px}
 /* cô giáo & lộ trình */
 .teach{display:flex;gap:12px;align-items:flex-start;text-align:left}
-.ava{width:54px;height:54px;border-radius:50%;background:var(--red);color:#fff;display:grid;place-items:center;font-weight:800;font-size:16px;flex:none;box-shadow:0 0 0 4px var(--soft)}
-.tname{font-size:13px;font-weight:600;color:var(--mute);margin:0 0 3px 4px}
-.say{background:var(--bsoft);border-radius:4px 18px 18px 18px;padding:12px 16px;font-size:17px;max-width:720px}
-.ses{max-width:760px;margin:auto}
+.ava{width:58px;height:58px;border-radius:50%;overflow:hidden;flex:none;box-shadow:0 0 0 3px #fff,0 3px 0 4px rgba(0,0,0,.12);background:#ffd9de}
+.ava svg{display:block;width:100%;height:100%}
+.tname{font-size:13px;font-weight:700;color:var(--mute);margin:0 0 4px 4px}
+.say{background:var(--bsoft);border-radius:6px 20px 20px 20px;padding:13px 17px;font-size:17px;max-width:720px}
+.ses{max-width:780px;margin:auto}
 .stop{display:flex;gap:12px;align-items:center}
-.card2{border:2px solid var(--line);border-radius:16px;padding:22px;background:var(--card);margin-top:16px;text-align:center}
+.card2{border:2px solid var(--line);border-bottom-width:6px;border-radius:24px;padding:24px;background:var(--card);margin-top:16px;text-align:center}
 .big2{font-size:22px;font-weight:800}
-.parts{margin:0;padding-left:20px;color:var(--mute)}
-.days{display:grid;gap:8px}
-.day{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:12px;align-items:center;padding:10px 14px;border:2px solid var(--line);border-radius:12px;text-decoration:none;color:inherit;background:var(--card)}
-.day small{color:var(--mute)}.day .dn{font-weight:800;font-size:20px;color:var(--red);text-align:center}
-.day .ds{font-weight:600;white-space:nowrap}
-.day.done{border-color:var(--ok)}.day.done .ds{color:var(--ok)}.day.done .dn{color:var(--ok)}
-.day.cur{border-color:var(--red);box-shadow:0 0 0 3px var(--soft)}.day.cur .ds{color:var(--red)}
-.day.lock{opacity:.55}
+.days{display:grid;gap:10px}
+.day{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:14px;align-items:center;padding:10px 16px 10px 10px;border:2px solid var(--line);border-bottom-width:4px;border-radius:18px;text-decoration:none;color:inherit;background:var(--card)}
+a.day:hover{border-color:var(--rline)}
+.day small{color:var(--mute)}
+.day .dn{font-weight:800;font-size:17px;color:var(--red);background:var(--soft);width:44px;height:44px;border-radius:50%;display:grid;place-items:center}
+.day .ds{font-weight:700;white-space:nowrap}
+.day.done{border-color:var(--ok)}.day.done .ds{color:var(--ok)}.day.done .dn{color:#fff;background:var(--ok)}
+.day.cur{border-color:var(--red)}.day.cur .ds{color:var(--red)}.day.cur .dn{color:#fff;background:var(--red)}
+.day.lock{opacity:.6}.day.lock .dn{background:var(--line);color:var(--mute)}
 .wsub{font-size:15px;font-weight:600;color:var(--mute)}
 .legend{display:flex;gap:16px;flex-wrap:wrap;font-size:14px;color:var(--mute)}.legend span{display:flex;gap:6px;align-items:center}
-.lg{width:14px;height:14px;border-radius:4px;background:var(--red);display:inline-block}.lg.h{background:var(--blue)}.lg.t{background:#e0a100}
-.skl{display:grid;gap:8px}.sk{display:grid;grid-template-columns:100px minmax(0,1fr) 48px;gap:10px;align-items:center}
-.sk .tr{height:10px;background:var(--bsoft);border-radius:99px;overflow:hidden}.sk .tr i{display:block;height:100%;background:var(--blue)}
+.lg{width:14px;height:14px;border-radius:4px;background:var(--red);display:inline-block}.lg.h{background:var(--blue)}.lg.t{background:var(--sun)}.lg.g{background:var(--ok)}
+.skl{display:grid;gap:10px}.sk{display:grid;grid-template-columns:100px minmax(0,1fr) 48px;gap:10px;align-items:center}
+.sk .tr{height:12px;background:var(--bsoft);border-radius:99px;overflow:hidden}.sk .tr i{display:block;height:100%;background:var(--blue);border-radius:99px}
 .wl{padding-left:20px}.wl li{margin:4px 0}
-.opts.wide{grid-template-columns:1fr}.opts.wide .opt{text-align:left;padding:10px 14px}
-@media(max-width:760px){.hero,.two,.build{grid-template-columns:1fr}.opts{grid-template-columns:1fr}
- header{position:static}.steps{top:0}nav a{padding:10px 11px;font-size:14px}.brand small{display:none}.stat{width:100%}.stat span{padding:4px 10px}.lhead .num{display:none}}
-@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+.opts.wide{grid-template-columns:1fr}.opts.wide .opt{text-align:left;padding:10px 16px}
+.cf{position:fixed;top:-16px;width:9px;height:15px;z-index:60;border-radius:2px;pointer-events:none;animation:fall var(--d) cubic-bezier(.3,.6,.6,1) var(--dl) forwards}
+@keyframes fall{to{transform:translate(var(--x),108vh) rotate(var(--r))}}
+@media(max-width:860px){.stin{grid-template-columns:1fr}.tiles{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:760px){.hero,.two,.build,.abc{grid-template-columns:1fr}.opts{grid-template-columns:1fr}
+ header{position:static}.steps{top:0}nav{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px}nav a{padding:8px 2px;font-size:14px;text-align:center}.brand small{display:none}.stat{width:100%}.stat span{padding:4px 10px}.lhead .num{display:none}
+ .stage{border-radius:0 0 26px 26px}.jour{padding:14px 10px 12px}.ab b{font-size:28px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}.cf{display:none}}
 </style>
 <style>
 #inst{position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:50;max-width:560px;margin:auto;background:#0047a0;color:#fff;border-radius:14px;padding:12px 14px;display:flex;gap:10px;align-items:center;box-shadow:0 8px 28px #0005;font-size:15px}
@@ -459,7 +531,7 @@ function buildDay(n){const d=DAYS[n-1],C=[],P=new Set();const T=(say,btn)=>C.pus
   due.forEach((k,i)=>{const {w,l}=WMAP[k];const q=vQ(w,LS.find(x=>x.id==l).words,i%3);q.rev=1;q.sk="review";Qp(q)})};
  if(d.ty=="hg"){const h=HG[d.i],learned=HG.slice(0,d.i+1).flatMap(x=>x.it);P.add("hg");
   h.it.forEach(it=>{P.add(bPack(it.s));it.ex.forEach(s=>P.add(bPack(s)))});
-  T(h.intro,"Bắt đầu →");
+  T(h.intro,"Bắt đầu →");C.push({k:"abc"});
   if(d.i>0){const prev=HG.slice(0,d.i).flatMap(x=>x.it);T("Khởi động: nhắc lại vài chữ của buổi trước.");shuf(prev).slice(0,3).forEach((it,j)=>Qp(letterQ(it,prev,j%2)))}
   for(let c=0;c<h.it.length;c+=3){const ch=h.it.slice(c,c+3);ch.forEach(it=>C.push({k:"letter",it}));
    T(`Kiểm tra nhanh ${ch.length} chữ vừa học nhé.`);ch.forEach((it,j)=>Qp(letterQ(it,learned,(c+j)%2)))}
@@ -468,7 +540,7 @@ function buildDay(n){const d=DAYS[n-1],C=[],P=new Set();const T=(say,btn)=>C.pus
    T("Thử đọc lại không cần nhìn nghĩa nhé.");shuf(ws).slice(0,5).forEach(w=>Qp(readQ(w,ws)))}
  }
  if(d.ty=="hgt"){P.add("hg");const ws=HG[5].words.map(k=>WMAP[k].w);HG[5].words.forEach(k=>P.add("l"+WMAP[k].l));
-  T("Bài kiểm tra chữ Hangul: 15 câu gồm đọc chữ, nghe chữ và đọc từ. Cần đúng 80% để bắt đầu học Bài 1. Bình tĩnh nhé!","Làm bài →");
+  C.push({k:"abc"});T("Bài kiểm tra chữ Hangul: 15 câu gồm đọc chữ, nghe chữ và đọc từ. Cần đúng 80% để bắt đầu học Bài 1. Bình tĩnh nhé!","Làm bài →");
   shuf(HGALL).slice(0,5).forEach(it=>Qp(letterQ(it,HGALL,0)));shuf(HGALL).slice(0,5).forEach(it=>Qp(letterQ(it,HGALL,1)));shuf(ws).slice(0,5).forEach(w=>Qp(readQ(w,ws)))}
  if(d.ty=="la"||d.ty=="lb"){const l=LS.find(x=>x.id==d.l);P.add("l"+l.id);
   if(d.ty=="la"){
@@ -492,18 +564,32 @@ function buildDay(n){const d=DAYS[n-1],C=[],P=new Set();const T=(say,btn)=>C.pus
   for(let i=0;i<nt;i++){const l=ls[Math.floor(Math.random()*ls.length)];Qp(talkQ(l,Math.floor(Math.random()*l.talk.length),i%2))}}
  C.push({k:"end"});return{n,d,cards:C,packs:[...P],i:0,ok:0,tot:0,sk:{},wrong:[],fin:false}}
 
+/* ---- toàn bộ bảng chữ cái (40 chữ) ---- */
+const ABG=[["Nguyên âm cơ bản",V,1],["Nguyên âm ghép",V2,1],["Phụ âm cơ bản",C,0],["Phụ âm căng",D,0]];
+const abcBoard=(today=[],got=[])=>`<div class="abcw"><div class="abhd"><div class="legend"><span><i class="lg"></i>Phụ âm</span><span><i class="lg h"></i>Nguyên âm</span>${today.length?`<span><b style="color:var(--red)">▢</b> Chữ học hôm nay</span>`:""}<span><b style="color:var(--ok)">✓</b> Đã học</span></div><button class="btn ghost sm" data-abhide>🙈 Ẩn phiên âm để tự đoán</button></div>
+ <div class="abc">${ABG.map(([t,a,vw])=>`<div class="abg"><h4>${t} <small>${a.length} chữ</small></h4><div class="abs">${a.map(x=>`<button class="ab ko ${vw?"vw":""} ${today.includes(x[0])?"today":""} ${got.includes(x[0])?"got":""}" data-say="${vw?syl("ㅇ",x[0]):syl(x[0],"ㅏ")}" data-g="${x[0]}" title="${esc(x[2])}"><b>${x[0]}</b><small>${x[1].split(" ")[0]}</small></button>`).join("")}</div></div>`).join("")}</div></div>`;
+const hgSets=d=>{if(d.ty=="hgt")return{today:[],got:HGALL.map(it=>it.g.replace("받침 ",""))};const g=h=>h.it.map(it=>it.g.replace("받침 ",""));return{today:g(HG[d.i]),got:HG.slice(0,d.i).flatMap(g)}};
+const openAbc=d=>{const {today,got}=hgSets(d),m=document.createElement("div");m.className="modal";
+ m.innerHTML=`<div><div class="row" style="justify-content:space-between;margin-bottom:10px"><h2 style="margin:0">Bảng chữ cái Hangul · 40 chữ</h2><button class="ic" data-x aria-label="Đóng">✕</button></div>${abcBoard(today,got)}</div>`;
+ m.onclick=e=>{if(e.target==m||e.target.closest("[data-x]"))m.remove()};document.body.appendChild(m)};
+function confetti(){if(matchMedia("(prefers-reduced-motion: reduce)").matches)return;const cs=["#d62839","#0047a0","#ffb81c","#16a35a","#ff8a9b"];
+ for(let i=0;i<70;i++){const e=document.createElement("i");e.className="cf";e.style.cssText=`left:${Math.random()*100}vw;background:${cs[i%5]};--d:${1.6+Math.random()*1.4}s;--dl:${Math.random()*.5}s;--x:${(Math.random()-.5)*200}px;--r:${(Math.random()*4-2)*360}deg`;document.body.appendChild(e);setTimeout(()=>e.remove(),3800)}}
+
 /* ---- trình chiếu buổi học ---- */
 let SES=null;const PRAISE=["잘했어요! Giỏi lắm!","맞아요! Chính xác!","좋아요! Tốt lắm!","완벽해요! Hoàn hảo!","최고! Tuyệt vời!"];
-const tRow=(txt,id="tsay")=>`<div class="teach"><div class="ava ko" aria-hidden="true">하나</div><div><div class="tname">Cô Hana</div><div class="say" id="${id}">${txt}</div></div></div>`;
+const HANA=`<svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" fill="#ffd9de"/><path d="M11 40c-1-17 8-29 21-29s22 12 21 29l-2 14H13z" fill="#22202e"/><ellipse cx="32" cy="36" rx="14.5" ry="15.5" fill="#ffe4d2"/><path d="M16.5 33c1-11 7.5-17 15.5-17s14.5 6 15.5 17c-6 0-10.5-3.5-12.5-8-3.5 5-10.5 8-18.5 8z" fill="#22202e"/><circle cx="45" cy="19" r="4" fill="#0047a0"/><circle cx="45" cy="19" r="1.6" fill="#ffb81c"/><path d="M24.5 37.5q2.5-3 5 0M34.5 37.5q2.5-3 5 0" stroke="#22202e" stroke-width="2.2" fill="none" stroke-linecap="round"/><circle cx="23" cy="42.5" r="2.8" fill="#ff8a9b" opacity=".55"/><circle cx="41" cy="42.5" r="2.8" fill="#ff8a9b" opacity=".55"/><path d="M28.5 44q3.5 3.5 7 0" stroke="#c4374a" stroke-width="2.2" fill="none" stroke-linecap="round"/><path d="M14 64q2-11 18-12 16 1 18 12z" fill="#d62839"/><path d="M25 52.5l7 7.5 7-7.5" stroke="#fff" stroke-width="3" fill="none" stroke-linejoin="round"/></svg>`;
+const tRow=(txt,id="tsay")=>`<div class="teach"><div class="ava">${HANA}</div><div><div class="tname">Cô Hana</div><div class="say" id="${id}">${txt}</div></div></div>`;
 function session(n){
  if(!S.cur||!DAYS[n-1]||n>curDay()){location.hash="lo-trinh";return}
  if(!SES||SES.n!=n){SES=buildDay(n);app.innerHTML=`<div class="ses">${tRow("Cô đang chuẩn bị bài học…")}</div>`;const s=SES;Promise.all(s.packs.map(loadPack)).then(()=>{if(SES===s)paintSes()});return}
  paintSes()}
 function paintSes(){const s=SES,c=s.cards[s.i],d=s.d,pct=Math.round(s.i/(s.cards.length-1)*100);
- const top=`<div class="stop"><a class="back" href="#home" style="margin:0">✕ Dừng</a><div class="qbar" style="flex:1;margin:0"><i style="width:${pct}%"></i></div><b>Ngày ${s.n}</b></div><p class="lead" style="margin:6px 0 16px">${esc(d.t)} · ${esc(d.sub)}</p>`;
+ const top=`<div class="stop"><a class="back" href="#home" style="margin:0">✕ Dừng</a><div class="qbar" style="flex:1;margin:0"><i style="width:${pct}%"></i></div>${d.ty=="hg"||d.ty=="hgt"?`<button class="btn ghost sm" id="abcB">🔤 Bảng chữ</button>`:`<b>Ngày ${s.n}</b>`}</div><p class="lead" style="margin:6px 0 16px">${esc(d.t)} · ${esc(d.sub)}</p>`;
  const nextBtn=(lbl="Tiếp →")=>`<div class="row center" style="margin-top:18px"><button class="btn" id="go">${lbl}</button></div>`;
  let tx="",body="";
  if(c.k=="t"){tx=esc(c.say);body=nextBtn(c.btn)}
+ if(c.k=="abc"){const {today,got}=hgSets(d);tx=d.ty=="hgt"?"Trước khi kiểm tra, em lướt lại toàn bộ bảng chữ cái một lượt nhé. Bấm vào chữ nào chưa chắc để nghe lại.":`Đây là <b>toàn bộ bảng chữ cái Hàn: 40 chữ</b>. Em chưa cần nhớ hết, chỉ cần nhìn quen mặt chữ. Hôm nay mình học các chữ <b>có viền đậm</b>${got.length?", chữ có dấu ✓ là em đã học":""}. Nguyên âm màu xanh, phụ âm màu đỏ. Bấm vào chữ bất kỳ để nghe.`;
+  body=`<div class="card2">${abcBoard(today,got)}</div>${nextBtn(d.ty=="hgt"?"Bắt đầu kiểm tra →":"Học chữ hôm nay →")}`}
  if(c.k=="letter"){const it=c.it;tx=it.pat?`Patchim mới: <b class="ko">${esc(it.g)}</b>. ${esc(it.h)}`:`Chữ mới: <b class="ko">${esc(it.g)}</b> đọc là <b>${esc(it.r)}</b>. ${esc(it.h)} Em đọc to theo 3 lần nhé.`;
   body=`<div class="card2"><div class="ask ko">${it.pat?squares(it.s):squares(it.g)}</div><div class="big2">${esc(it.r)}</div>
   ${it.ex.length?`<p class="lead" style="margin:10px auto 6px">Bấm để nghe thêm ví dụ:</p><div class="row center">${it.ex.map(x=>`<button class="chip" data-tx="${x}">${x}</button>`).join("")}</div>`:""}
@@ -522,6 +608,7 @@ function paintSes(){const s=SES,c=s.cards[s.i],d=s.d,pct=Math.round(s.i/(s.cards
  if(c.k=="q"){tx=c.q.rev?"Ôn bài cũ:":"Câu hỏi:";body=`<div class="q" id="qq"></div><div id="after"></div>`}
  if(c.k=="end"){finishSes();return}
  app.innerHTML=`<div class="ses">${top}${tRow(tx)}${body}</div>`;
+ const ab=$("#abcB");if(ab)ab.onclick=()=>openAbc(d);
  const go=$("#go");if(go)go.onclick=()=>{stopAll();s.i++;paintSes();scrollTo({top:0})};
  if(c.k=="letter")sayNow(c.it.s,.8);
  if(c.k=="word")sayNow(c.w[0]);
@@ -534,10 +621,10 @@ function paintSes(){const s=SES,c=s.cards[s.i],d=s.d,pct=Math.round(s.i/(s.cards
    if(q.w)srsAns(q.w,good);
    if(!good){misAdd(q);s.wrong.push(q)}
    $("#tsay").innerHTML=good?PRAISE[Math.floor(Math.random()*PRAISE.length)]:`Chưa đúng rồi. Đáp án là <b class="ko">${esc(q.ok)}</b>.${q.hint?" Mẹo: "+esc(q.hint)+".":""} Cô đã ghi câu này vào sổ lỗi sai để em ôn lại.`;
-   $("#after").innerHTML=nextBtn(s.cards[s.i+1].k=="end"?"Xem kết quả →":"Tiếp →");const g2=$("#go");g2.onclick=()=>{stopAll();s.i++;paintSes();scrollTo({top:0})};g2.focus();save()})}
+   const af=$("#after");af.className="fbar "+(good?"good":"bad");af.innerHTML=`<span>${good?"✓ "+PRAISE[Math.floor(Math.random()*PRAISE.length)]:"Đáp án đúng: <span class='ko'>"+esc(q.ok)+"</span>"}</span><button class="btn" id="go">${s.cards[s.i+1].k=="end"?"Xem kết quả →":"Tiếp →"}</button>`;const g2=$("#go");g2.onclick=()=>{stopAll();s.i++;paintSes();scrollTo({top:0})};g2.focus();save()})}
 }
 function finishSes(){const s=SES,d=s.d,p=s.tot?s.ok/s.tot:1,pct=Math.round(p*100),pass=p>=d.pass;
- if(!s.fin){s.fin=true;addXp(10+s.ok*2);
+ if(!s.fin){s.fin=true;addXp(10+s.ok*2);if(pass)setTimeout(confetti,250);
   if(pass){const old=S.prog[s.n];if(!old||old.skip||pct>=old.sc)S.prog[s.n]={sc:pct,at:dayNum()};if((S.cur||1)<=s.n)S.cur=s.n+1;
    if(d.ty=="lb"){const st=p>=.9?3:2;if(st>(S.stars[d.l]||0))S.stars[d.l]=st}
    if(d.ty=="hg")HG[d.i].it.forEach(it=>{if(!it.pat&&!S.heard.includes(it.g))S.heard.push(it.g)})}
@@ -550,7 +637,7 @@ function finishSes(){const s=SES,d=s.d,p=s.tot?s.ok/s.tot:1,pct=Math.round(p*100
  if(rv&&rv.n)msg+=` Phần ôn bài cũ: nhớ ${rv.ok}/${rv.n} từ.`;
  const libLink=d.l?`<a class="btn ghost" href="#bai-${d.l}">📘 Xem lại Bài ${d.l}</a>`:d.ty=="hg"||d.ty=="hgt"?`<a class="btn ghost" href="#hangul">🔤 Xem lại bảng chữ</a>`:"";
  app.innerHTML=`<div class="ses"><div class="stop"><a class="back" href="#home" style="margin:0">← Hôm nay</a><div class="qbar" style="flex:1;margin:0"><i style="width:100%"></i></div><b>Ngày ${s.n}</b></div>
- <div class="card2" style="margin:16px 0"><div class="stars">${pass?(p>=.9?"★★★":"★★☆"):"☆☆☆"}</div><h2 style="margin:6px 0">${pass?"Đạt yêu cầu":"Chưa đạt"} · ${pct}%</h2><p class="lead" style="margin:0 auto">${esc(d.t)}</p></div>
+ <div class="card2" style="margin:16px 0"><div class="stars">${[...(pass?(p>=.9?"★★★":"★★☆"):"☆☆☆")].map(x=>`<span>${x}</span>`).join("")}</div><h2 style="margin:6px 0">${pass?"Đạt yêu cầu":"Chưa đạt"} · ${pct}%</h2><p class="lead" style="margin:0 auto">${esc(d.t)}</p></div>
  ${tRow(esc(msg))}
  ${sk.length?`<h3 style="margin-top:22px">Kết quả theo kỹ năng</h3><div class="skl">${sk.map(([k,v])=>`<div class="sk"><span>${SKN[k]}</span><span class="tr"><i style="width:${Math.round(v.ok/v.n*100)}%"></i></span><b>${v.ok}/${v.n}</b></div>`).join("")}</div>`:""}
  ${s.wrong.length?`<h3 style="margin-top:22px">Câu em làm sai (đã lưu vào sổ lỗi sai)</h3><ul class="wl">${s.wrong.map(q=>`<li><span>${esc(q.ask||"🔊 nghe")}</span> → <b class="ko">${esc(q.ok)}</b></li>`).join("")}</ul>`:""}
@@ -560,8 +647,8 @@ function finishSes(){const s=SES,d=s.d,p=s.tot?s.ok/s.tot:1,pct=Math.round(p*100
 /* ---- trang Hôm nay ---- */
 function todayPage(){
  const h=new Date().getHours(),hi=h<11?"Chào buổi sáng":h<18?"Chào buổi chiều":"Chào buổi tối";
- if(!S.cur){app.innerHTML=`<div class="ses">${tRow(`${hi}! Cô là <b>cô Hana</b>, cô sẽ dạy em tiếng Hàn theo lộ trình <b>${ND} ngày</b> (8 tuần, mỗi ngày khoảng 20 phút), theo khung giáo trình Tiếng Hàn tổng hợp Sơ cấp 1. Mỗi buổi cô dạy từng phần nhỏ, hỏi bài ngay, chấm điểm và nhắc em ôn từ cũ đúng lúc.<br><br>Trước khi bắt đầu, cho cô hỏi: <b>em đã đọc được chữ Hàn (Hangul) chưa?</b>`)}
-  <div class="row center" style="margin-top:20px"><button class="btn" id="o1">Chưa, em bắt đầu từ đầu</button><button class="btn ghost" id="o2">Em đọc được rồi, kiểm tra giúp em</button></div><div class="q" id="pl" style="margin-top:24px"></div></div>`;
+ if(!S.cur){app.innerHTML=`<section class="stage"><div class="ses">${tRow(`${hi}! Cô là <b>cô Hana</b>, cô sẽ dạy em tiếng Hàn theo lộ trình <b>${ND} ngày</b> (8 tuần, mỗi ngày khoảng 20 phút), theo khung giáo trình Tiếng Hàn tổng hợp Sơ cấp 1. Mỗi buổi cô dạy từng phần nhỏ, hỏi bài ngay, chấm điểm và nhắc em ôn từ cũ đúng lúc.<br><br>Trước khi bắt đầu, cho cô hỏi: <b>em đã đọc được chữ Hàn (Hangul) chưa?</b>`)}
+  <div class="row center" style="margin-top:22px"><button class="btn big" id="o1">Chưa, em bắt đầu từ đầu</button><button class="btn ghost big" id="o2">Em đọc được rồi, kiểm tra giúp em</button></div></div></section><div class="q" id="pl" style="margin-top:28px"></div>`;
   $("#o1").onclick=()=>{S.cur=1;save();todayPage()};
   $("#o2").onclick=()=>{const pool=HGALL.filter(x=>!x.pat);P0().then(()=>{runQuiz($("#pl"),Array.from({length:10},(_,i)=>letterQ(shuf(pool)[0],pool,i%2)),sc=>{
    if(sc.ok>=8){S.cur=8;for(let i=1;i<=7;i++)if(!S.prog[i])S.prog[i]={sc:null,skip:1,at:dayNum()};HGALL.forEach(it=>{if(!it.pat&&!S.heard.includes(it.g))S.heard.push(it.g)})}else S.cur=1;save();
@@ -573,16 +660,40 @@ function todayPage(){
   :doneToday?`Hôm nay em đã học xong một buổi rồi, giỏi lắm! Muốn nhớ lâu thì nên để mai học tiếp <b>Ngày ${n}</b>. Còn nếu em vẫn còn sức thì có thể học luôn.`
   :`${hi}! Hôm nay mình học <b>Ngày ${n}: ${esc(d.t)}</b> (${esc(d.sub)}). Khoảng 20 phút thôi, cô dạy đến đâu hỏi đến đó.${due?` Có <b>${due} từ cũ</b> đến hạn ôn, cô sẽ cho ôn ở đầu buổi.`:""}`;
  const parts={hg:["Khởi động","Học chữ mới + nghe","Hỏi nhanh sau mỗi 3 chữ"],hgt:["15 câu đọc, nghe chữ và từ","Cần đúng 80%"],la:["Ôn từ đến hạn","Từ vựng mới (hỏi sau mỗi 4 từ)","Ngữ pháp + áp dụng"],lb:["Ôn từ đến hạn","Hội thoại + câu hỏi hiểu","Phát âm, văn hoá","Kiểm tra cuối bài · 80%"],ck:["Kiểm tra tổng hợp","Nhận xét theo kỹ năng","Cần đúng 80%"]}[d.ty];
- app.innerHTML=`${tRow(msg)}
- <div class="hero" style="margin-top:20px">
-  ${fin?`<a class="next" href="#on-tap" style="text-decoration:none;color:inherit"><span class="k">Hoàn thành khoá học</span><span class="t ko">${squares("졸업")}</span><span class="v">Ôn tập hằng ngày</span><span><span class="btn">Ôn tập →</span></span></a>`
-  :`<a class="next" href="#hoc-${n}" style="text-decoration:none;color:inherit"><span class="k">Ngày ${n} / ${ND} · Tuần ${wk}</span><span class="t ko">${squares(d.ko)}</span>
-   <span class="v">${esc(d.t)}</span><ul class="parts">${parts.map(x=>`<li>${x}</li>`).join("")}</ul><span><span class="btn">${dayDone(n)?"Học lại":"Bắt đầu buổi học"} →</span></span></a>`}
-  <div class="prog"><span>Tiến độ lộ trình</span><span class="big">${pct}%</span><div class="track"><i style="width:${pct}%"></i></div>
-   <ul><li>📅 ${doneN2} / ${ND} ngày đã đạt</li><li>🔥 Chuỗi ${streak()} ngày học</li><li>🧠 ${Object.keys(S.srs).length} từ đang ghi nhớ · ${due} từ đến hạn ôn</li><li>📕 <a href="#on-tap" style="color:#fff">${misN()} câu trong sổ lỗi sai</a></li></ul></div></div>
- <h2>Tuần ${wk}</h2><div class="days">${DAYS.slice((wk-1)*5,wk*5).map((x,j)=>dayRow(x,(wk-1)*5+j+1)).join("")}</div>
- <p style="margin-top:16px"><a class="btn ghost" href="#lo-trinh">Xem toàn bộ lộ trình ${ND} ngày →</a></p>`;
+ const nk=Object.keys(S.srs).length,mn=misN();
+ app.innerHTML=`<section class="stage"><div class="stin"><div class="lcol">${tRow(msg)}
+  ${fin?`<a class="next" href="#on-tap"><span class="k">Hoàn thành khoá học</span><span class="t ko">${squares("졸업")}</span><span class="v">Ôn tập hằng ngày để nhớ lâu</span><span><span class="btn big">Ôn tập →</span></span></a>`
+  :`<a class="next" href="#hoc-${n}"><span class="k">Ngày ${n} / ${ND} · Tuần ${wk}</span><span class="t ko">${squares(d.ko)}</span>
+   <span class="v">${esc(d.t)}</span><ul class="parts">${parts.map(x=>`<li>${x}</li>`).join("")}</ul><span><span class="btn big">${dayDone(n)?"Học lại":"Bắt đầu buổi học"} →</span></span></a>`}</div>
+  <div class="jour"><div class="jh"><b>Hành trình ${ND} ngày</b><span>${pct}%</span></div><div class="jbar"><i style="width:${pct}%"></i></div>
+   <div class="jmap" id="jmap"></div>
+   <div class="jleg"><span><i style="background:var(--ok)"></i>Đã đạt</span><span><i style="background:var(--red);box-shadow:0 0 0 2px #fff"></i>Hôm nay</span><span><i style="background:var(--sun);border-radius:3px;transform:rotate(45deg)"></i>Bài kiểm tra</span><span>🎓 Tốt nghiệp Sơ cấp 1</span></div></div>
+ </div></section>
+ <div class="tiles"><div class="tile y"><b>${streak()} ngày</b><span>Chuỗi ngày học liên tục</span></div><div class="tile bl"><b>${S.xp} XP</b><span>Điểm kinh nghiệm</span></div>
+  <a class="tile g" href="#on-tap"><b>${nk} từ</b><span>Đang ghi nhớ${due?` · ${due} từ đến hạn ôn`:""}</span></a><a class="tile r" href="#on-tap"><b>${mn} câu</b><span>Trong sổ lỗi sai</span></a></div>
+ <h2>Tuần ${wk} của em</h2><div class="days">${DAYS.slice((wk-1)*5,wk*5).map((x,j)=>dayRow(x,(wk-1)*5+j+1)).join("")}</div>
+ <p style="margin-top:20px"><a class="btn ghost" href="#lo-trinh">Xem toàn bộ lộ trình ${ND} ngày →</a></p>`;
+ journey($("#jmap"));
 }
+/* bản đồ hành trình: 40 chặng uốn lượn */
+function journey(el){if(!el)return;const cur=(S.cur||1)<=ND?curDay():0;
+ const draw=()=>{const W=el.clientWidth;if(!W)return;const ph=W<560,cols=ph?5:10,rows=Math.ceil(ND/cols),m=ph?34:44,dx=(W-2*m)/(cols-1),dy=ph?66:76,top=46,H=top+(rows-1)*dy+40;
+  el.style.height=H+"px";
+  const pt=i=>{const r=Math.floor(i/cols);let c=i%cols;if(r%2)c=cols-1-c;return[m+c*dx,top+r*dy]};
+  const path=k=>{let p="";for(let i=0;i<k;i++){const[x,y]=pt(i);if(!i){p=`M${x} ${y}`;continue}const[x0,y0]=pt(i-1);
+   if(y0==y)p+=` L${x} ${y}`;else{const sd=x0>W/2?1:-1,kk=dy*.62*sd;p+=` C${x0+kk} ${y0} ${x+kk} ${y} ${x} ${y}`}}return p};
+  const doneTo=cur?cur-1:Object.keys(S.prog).length;
+  let g=`<path d="${path(ND)}" fill="none" stroke="rgba(255,255,255,.2)" stroke-width="${ph?9:11}" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="1 0"/>`;
+  if(doneTo>0)g+=`<path d="${path(Math.min(ND,doneTo+1))}" fill="none" stroke="#16a35a" stroke-width="${ph?9:11}" stroke-linecap="round" stroke-linejoin="round"/>`;
+  DAYS.forEach((x,i)=>{const n=i+1,[cx,cy]=pt(i),p=S.prog[n],isC=n==cur,lock=!p&&!isC&&n>curDay(),chk=x.ty=="ck"||x.ty=="hgt",r=isC?(ph?20:23):(ph?14:16);
+   const fill=p?(chk?"#ffb81c":"#16a35a"):isC?"#d62839":"#00316f",st=isC?"#fff":p?"rgba(255,255,255,.9)":chk?"#ffb81c":x.ty=="hg"?"#7fb2ff":"rgba(255,255,255,.45)";
+   const shape=chk?`<rect class="nd" x="${cx-r*.82}" y="${cy-r*.82}" width="${r*1.64}" height="${r*1.64}" rx="4" transform="rotate(45 ${cx} ${cy})" fill="${fill}" stroke="${st}" stroke-width="2.5"/>`:`<circle class="nd" cx="${cx}" cy="${cy}" r="${r}" fill="${fill}" stroke="${st}" stroke-width="${isC?4:2.5}"/>`;
+   const lbl=n==ND&&!p?"🎓":p&&!chk?"✓":n;
+   let node=(isC?`<circle class="pulse" cx="${cx}" cy="${cy}" r="${r}"/>`:"")+shape+`<text x="${cx}" y="${cy}" dy=".36em" text-anchor="middle" font-size="${isC?16:13}" font-weight="800" fill="${p&&chk?"#3a2700":lock?"rgba(255,255,255,.75)":"#fff"}" style="pointer-events:none">${lbl}</text>`;
+   if(isC)node+=`<g style="pointer-events:none"><rect x="${cx-34}" y="${cy-r-30}" width="68" height="22" rx="11" fill="#fff"/><path d="M${cx-5} ${cy-r-9}l5 6 5-6z" fill="#fff"/><text x="${cx}" y="${cy-r-15}" text-anchor="middle" font-size="13" font-weight="800" fill="#d62839">Hôm nay</text></g>`;
+   g+=lock?`<g><title>Ngày ${n}: ${esc(x.t)}</title>${node}</g>`:`<a href="#hoc-${n}"><title>Ngày ${n}: ${esc(x.t)}</title>${node}</a>`});
+  el.innerHTML=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Bản đồ ${ND} ngày học, đang ở ngày ${cur||ND}">${g}</svg>`};
+ const roJ=new ResizeObserver(draw);roJ.observe(el)}
 const dayRow=(x,i)=>{const p=S.prog[i],lock=i>curDay()&&!p,cur=i==curDay()&&(S.cur||1)<=ND;
  return `<${lock?"div":"a"} class="day ${p?"done":""} ${cur?"cur":""} ${lock?"lock":""}" ${lock?"":`href="#hoc-${i}"`}><span class="dn">${i}</span><span><b>${esc(x.t)}</b><br><small>${esc(x.sub)}</small></span><span class="ds">${p?(p.skip?"Bỏ qua":"✓ "+p.sc+"%"):cur?"▶ Học":"🔒"}</span></${lock?"div":"a"}>`};
 function planPage(){
